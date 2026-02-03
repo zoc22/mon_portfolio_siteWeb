@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zita Cheridane | Création de Sites Web Professionnels</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <script>
+        // Configuration Tailwind
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        dark: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s ease-in-out infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'gradient': 'gradient 8s ease infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        gradient: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                        }
+                    },
+                    boxShadow: {
+                        'neumorphic': '20px 20px 60px #0f172a, -20px -20px 60px #1e293b',
+                        'neumorphic-light': '20px 20px 60px #cbd5e1, -20px -20px 60px #ffffff',
+                        'card': '0 10px 30px -15px rgba(0, 0, 0, 0.7)',
+                        'card-light': '0 10px 30px -15px rgba(0, 0, 0, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+   <link rel="stylesheet" href="styles.css">
+
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 theme-transition">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-effect dark:glass-effect theme-transition">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-r from-primary-600 to-primary-400 rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">ZC</span>
+                    </div>
+                    <span class="text-2xl font-bold dark:text-white theme-transition">ZOC<span class="gradient-text">moi</span></span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#accueil" class="dark:text-gray-300 hover:text-primary-400 dark:hover:text-primary-400 transition-colors theme-transition">Accueil</a>
+                    <a href="#about" class="dark:text-gray-300 hover:text-primary-400 dark:hover:text-primary-400 transition-colors theme-transition">À propos</a>
+                    <a href="#services" class="dark:text-gray-300 hover:text-primary-400 dark:hover:text-primary-400 transition-colors theme-transition">Services</a>
+                    <a href="#contact" class="dark:text-gray-300 hover:text-primary-400 dark:hover:text-primary-400 transition-colors theme-transition">Contact</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button id="themeToggle" class="w-10 h-10 rounded-full flex items-center justify-center bg-gray-200 dark:bg-gray-800 hover:bg-gray-300 dark:hover:bg-gray-700 transition-colors">
+                        <i id="themeIcon" class="fas fa-moon text-gray-800 dark:text-yellow-300"></i>
+                    </button>
+                    
+                    <a href="tel:+237697246359" class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg transition-colors hidden md:block">
+                        <i class="fas fa-phone mr-2"></i>Appeler
+                    </a>
+                    
+                    <!-- <button id="mobileMenuBtn" class="md:hidden dark:text-white">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button> -->
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <!-- <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4">
+                <div class="flex flex-col space-y-4">
+                    <a href="#accueil" class="dark:text-gray-300 hover:text-primary-400 dark:hover:text-primary-400 transition-colors theme-transition py-2">Accueil</a>
+                    <a href="#about" class="dark:text-gray-300 hover:text-primary-400 dark:hover:text-primary-400 transition-colors theme-transition py-2">À propos</a>
+                    <a href="#services" class="dark:text-gray-300 hover:text-primary-400 dark:hover:text-primary-400 transition-colors theme-transition py-2">Services</a>
+                    <a href="#contact" class="dark:text-gray-300 hover:text-primary-400 dark:hover:text-primary-400 transition-colors theme-transition py-2">Contact</a>
+                    <a href="tel:+237697246359" class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg transition-colors text-center">
+                        <i class="fas fa-phone mr-2"></i>Appeler
+                    </a>
+                </div>
+            </div> -->
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="pt-24 pb-20 gradient-bg">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <div class="relative">
+                        <div class="absolute -top-6 -left-6 w-20 h-20 bg-primary-500 rounded-full opacity-20 animate-pulse"></div>
+                        <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-purple-500 rounded-full opacity-20 animate-pulse-slow"></div>
+                        
+                        <div class="relative z-10">
+                            <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">Zita <span class="gradient-text">Cheridane</span></h1>
+                            <h2 class="text-2xl md:text-3xl text-gray-300 mb-6">Développeuse<span class="text-primary-400"> de Sites Web</span></h2>
+                            <p class="text-gray-300 mb-8 text-lg max-w-2xl">
+                                Je conçois et implémente des sites web professionnels adaptés à tous vos besoins. 
+                                Des sites vitrines aux plateformes complexes, je transforme vos idées en solutions digitales performantes.
+                            </p>
+                            
+                            <div class="flex flex-wrap gap-4">
+                                <a href="#contact" class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors flex items-center">
+                                    <i class="fas fa-envelope mr-2"></i> Demander un devis
+                                </a>
+                                <a href="https://wa.me/237682303137" target="_blank" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors flex items-center">
+                                    <i class="fab fa-whatsapp mr-2"></i> WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="relative">
+                        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-primary-500 shadow-2xl">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg7HYPNpSaQIL9KnaH24nr7MIWQbS_Po9U1Q&s" alt="Zita Cheridane - Créatrice de sites web" class="w-full h-full object-cover">
+                        </div>
+                        
+                        <div class="absolute -bottom-4 -right-4 bg-gray-800 dark:bg-gray-900 p-4 rounded-xl shadow-card dark:shadow-card">
+                            <div class="flex items-center">
+                                <div class="bg-primary-500 p-2 rounded-lg mr-3">
+                                    <i class="fas fa-code text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white font-bold">Réalisatrice</p>
+                                    <p class="text-gray-400 text-sm">Sites Web</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute -top-4 -left-4 bg-gray-800 dark:bg-gray-900 p-4 rounded-xl shadow-card dark:shadow-card">
+                            <div class="flex items-center">
+                                <div class="bg-purple-500 p-2 rounded-lg mr-3">
+                                    <i class="fas fa-heart text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="text-white font-bold">Tous types</p>
+                                    <p class="text-gray-400 text-sm">Adapté à vos besoins</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-100 dark:bg-gray-800 theme-transition">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold dark:text-white mb-4 theme-transition">Mon <span class="gradient-text">Objectif</span></h2>
+                <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto theme-transition">Créer des solutions web qui répondent parfaitement à vos besoins</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <div class="relative">
+                        <div class="bg-gradient-to-r from-primary-500 to-purple-500 p-1 rounded-2xl">
+                            <div class="bg-gray-100 dark:bg-gray-900 rounded-2xl p-8 shadow-card dark:shadow-card theme-transition">
+                                <h3 class="text-2xl font-bold dark:text-white mb-4 theme-transition">Ma mission</h3>
+                                <p class="text-gray-600 dark:text-gray-300 mb-6 theme-transition">
+                                    Je me spécialise dans la conception et l'implémentation de sites web sur mesure, adaptés à tous types d'activités et besoins.
+                                    Mon objectif est de vous offrir une présence en ligne professionnelle qui répond à vos attentes et dépasse celles de vos visiteurs.
+                                </p>
+                                <p class="text-gray-600 dark:text-gray-300 mb-6 theme-transition">
+                                    Chaque projet est traité avec une attention particulière pour comprendre vos besoins spécifiques et créer une solution qui allie design, performance et expérience utilisateur optimale.
+                                </p>
+                                
+                                <div class="grid grid-cols-2 gap-4 mt-8">
+                                    <div class="flex items-center">
+                                        <div class="bg-primary-100 dark:bg-primary-900 p-2 rounded-lg mr-3">
+                                            <i class="fas fa-check text-primary-600 dark:text-primary-400"></i>
+                                        </div>
+                                        <span class="dark:text-white theme-transition">Design Unique</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="bg-primary-100 dark:bg-primary-900 p-2 rounded-lg mr-3">
+                                            <i class="fas fa-check text-primary-600 dark:text-primary-400"></i>
+                                        </div>
+                                        <span class="dark:text-white theme-transition">Responsive Design</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="bg-primary-100 dark:bg-primary-900 p-2 rounded-lg mr-3">
+                                            <i class="fas fa-check text-primary-600 dark:text-primary-400"></i>
+                                        </div>
+                                        <span class="dark:text-white theme-transition">Performance Optimale</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="bg-primary-100 dark:bg-primary-900 p-2 rounded-lg mr-3">
+                                            <i class="fas fa-check text-primary-600 dark:text-primary-400"></i>
+                                        </div>
+                                        <span class="dark:text-white theme-transition">Support continu</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 md:pl-12">
+                    <h3 class="text-2xl font-bold dark:text-white mb-8 theme-transition">Pourquoi un site web ?</h3>
+                    
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-start">
+                            <div class="bg-primary-100 dark:bg-primary-900 p-3 rounded-lg mr-4">
+                                <i class="fas fa-globe text-primary-600 dark:text-primary-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold dark:text-white mb-1 theme-transition">Présence mondiale</h4>
+                                <p class="text-gray-600 dark:text-gray-300 theme-transition">Atteignez un public illimité </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary-100 dark:bg-primary-900 p-3 rounded-lg mr-4">
+                                <i class="fas fa-chart-line text-primary-600 dark:text-primary-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold dark:text-white mb-1 theme-transition">Croissance durable</h4>
+                                <p class="text-gray-600 dark:text-gray-300 theme-transition">Développez votre activité avec une plateforme adaptée</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary-100 dark:bg-primary-900 p-3 rounded-lg mr-4">
+                                <i class="fas fa-shield-alt text-primary-600 dark:text-primary-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold dark:text-white mb-1 theme-transition">Crédibilité professionnelle</h4>
+                                <p class="text-gray-600 dark:text-gray-300 theme-transition">Un site web moderne renforce la confiance en votre marque</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-primary-100 dark:bg-primary-900 p-3 rounded-lg mr-4">
+                                <i class="fas fa-handshake text-primary-600 dark:text-primary-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold dark:text-white mb-1 theme-transition">Adaptabilité</h4>
+                                <p class="text-gray-600 dark:text-gray-300 theme-transition">Un site évolue avec vos besoins et votre croissance</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-12">
+                        <a href="#contact" class="inline-flex items-center text-primary-600 dark:text-primary-400 font-semibold hover:text-primary-800 dark:hover:text-primary-300 transition-colors">
+                            <span>Discutons de votre projet</span>
+                            <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white dark:bg-gray-900 theme-transition">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold dark:text-white mb-4 theme-transition">Mes <span class="gradient-text">Services</span></h2>
+                <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto theme-transition">Conception et implémentation de sites web professionnels pour tous vos besoins</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 shadow-card-light dark:shadow-card card-hover theme-transition">
+                    <div class="w-16 h-16 bg-gradient-to-r from-primary-500 to-purple-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-window-maximize text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold dark:text-white mb-4 theme-transition">Sites Web</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6 theme-transition">
+                        Présentez votre activité avec élégance. Sites vitrine modernes et responsives qui mettent en valeur vos services et produits.
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary-500 mr-2"></i>
+                            <span class="dark:text-gray-300 theme-transition">Design personnalisé</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary-500 mr-2"></i>
+                            <span class="dark:text-gray-300 theme-transition">Optimisation SEO</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary-500 mr-2"></i>
+                            <span class="dark:text-gray-300 theme-transition">Responsive design</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Service 2 -->
+                <!-- <div class="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 shadow-card-light dark:shadow-card card-hover theme-transition">
+                    <div class="w-16 h-16 bg-gradient-to-r from-primary-500 to-blue-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-shopping-cart text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold dark:text-white mb-4 theme-transition">E-commerce</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6 theme-transition">
+                        Boutiques en ligne complètes avec gestion des produits, panier, paiement sécurisé et tableau de bord administrateur.
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary-500 mr-2"></i>
+                            <span class="dark:text-gray-300 theme-transition">Paiement en ligne</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary-500 mr-2"></i>
+                            <span class="dark:text-gray-300 theme-transition">Gestion des stocks</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary-500 mr-2"></i>
+                            <span class="dark:text-gray-300 theme-transition">Sécurité optimisée</span>
+                        </li>
+                    </ul>
+                </div> -->
+                
+                <!-- Service 3 -->
+                <div class="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 shadow-card-light dark:shadow-card card-hover theme-transition">
+                    <div class="w-16 h-16 bg-gradient-to-r from-primary-500 to-green-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-cogs text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold dark:text-white mb-4 theme-transition">Applications Web</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6 theme-transition">
+                        Solutions web sur mesure adaptées à vos processus métiers spécifiques. Gestion, réservation, plateformes spécialisées.
+                    </p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary-500 mr-2"></i>
+                            <span class="dark:text-gray-300 theme-transition">Développement sur mesure</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary-500 mr-2"></i>
+                            <span class="dark:text-gray-300 theme-transition">Bases de données</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary-500 mr-2"></i>
+                            <span class="dark:text-gray-300 theme-transition">Tableaux de bord</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <p class="text-gray-600 dark:text-gray-300 mb-6 theme-transition">Je travaille avec tous les secteurs :</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span class="px-4 py-2 bg-primary-100 dark:bg-primary-900 text-primary-800 dark:text-primary-300 rounded-full">Entreprises</span>
+                    <span class="px-4 py-2 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-300 rounded-full">Startups</span>
+                    <span class="px-4 py-2 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-300 rounded-full">Professionnels</span>
+                    <span class="px-4 py-2 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-300 rounded-full">Associations</span>
+                    <span class="px-4 py-2 bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-300 rounded-full">Artistes/Créateurs</span>
+                    <span class="px-4 py-2 bg-pink-100 dark:bg-pink-900 text-pink-800 dark:text-pink-300 rounded-full">Événements</span>
+                    <span class="px-4 py-2 bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-300 rounded-full">Éducation</span>
+                    <span class="px-4 py-2 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-300 rounded-full">Santé/Bien-être</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white dark:bg-gray-900 theme-transition">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold dark:text-white mb-4 theme-transition">Contactez-<span class="gradient-text">moi</span></h2>
+                <p class="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto theme-transition">Discutons de votre projet web et créons ensemble votre solution digitale</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="lg:w-1/2">
+                    <h3 class="text-2xl font-bold dark:text-white mb-8 theme-transition">Informations de contact</h3>
+                    
+                    <div class="space-y-6 mb-12">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-phone text-primary-600 dark:text-primary-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold dark:text-white theme-transition">Téléphone</h4>
+                                <a href="tel:+237697246359" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors theme-transition">+237 697 24 63 59</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fab fa-whatsapp text-green-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold dark:text-white theme-transition">WhatsApp</h4>
+                                <a href="https://wa.me/237682303137" target="_blank" class="text-gray-600 dark:text-gray-300 hover:text-green-600 transition-colors theme-transition">+237 682 30 31 37</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-envelope text-primary-600 dark:text-primary-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold dark:text-white theme-transition">Email</h4>
+                                <a href="mailto:zoccheri0000@gmail.com" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors theme-transition">zoccheri0000@gmail.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt text-primary-600 dark:text-primary-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold dark:text-white theme-transition">Disponibilité</h4>
+                                <p class="text-gray-600 dark:text-gray-300 theme-transition">Travail à distance - Disponible pour des projets partout au Cameroun et à l'international</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 theme-transition">
+                        <h4 class="text-xl font-bold dark:text-white mb-4 theme-transition">Pourquoi me choisir ?</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-500 mt-1 mr-3"></i>
+                                <span class="dark:text-gray-300 theme-transition">Écoute attentive de vos besoins</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-500 mt-1 mr-3"></i>
+                                <span class="dark:text-gray-300 theme-transition">Respect des délais et budgets</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-500 mt-1 mr-3"></i>
+                                <span class="dark:text-gray-300 theme-transition">Solutions adaptées à votre secteur</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-primary-500 mt-1 mr-3"></i>
+                                <span class="dark:text-gray-300 theme-transition">Support et maintenance inclus</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <div class="bg-gray-50 dark:bg-gray-800 rounded-2xl p-8 shadow-card-light dark:shadow-card theme-transition">
+                        <h3 class="text-2xl font-bold dark:text-white mb-6 theme-transition">Demandez votre devis gratuit</h3>
+                        
+                        <form id="contactForm" class="space-y-6">
+                            <!-- <div>
+                                <label for="date" class="block dark:text-gray-300 mb-2 theme-transition">Date *</label>
+                                <input type="date" id="date" name="date" required class="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 dark:text-white theme-transition">
+                            </div> -->
+                             
+                            <div>
+                                <label for="name" class="block dark:text-gray-300 mb-2 theme-transition">Votre nom *</label>
+                                <input type="text" id="name" name="name" required class="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 dark:text-white theme-transition">
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block dark:text-gray-300 mb-2 theme-transition">Votre email *</label>
+                                <input type="email" id="email" name="email" required class="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 dark:text-white theme-transition">
+                            </div>
+                            
+                            <div>
+                                <label for="phone" class="block dark:text-gray-300 mb-2 theme-transition">Votre téléphone *</label>
+                                <input type="tel" id="phone" name="phone" required class="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 dark:text-white theme-transition">
+                            </div>
+                            
+                            <div>
+                                <label for="projectType" class="block dark:text-gray-300 mb-2 theme-transition">Type de projet *</label>
+                                <select id="projectType" name="projectType" required class="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 dark:text-white theme-transition">
+                                    <option value="" disabled selected>Sélectionnez votre type de projet</option>
+                                    <option value="site-vitre">Site vitrine</option>
+                                    <!-- <option value="ecommerce">Boutique en ligne (E-commerce)</option> -->
+                                    <option value="app-web">Application web sur mesure</option>
+                                    <!-- <option value="refonte">Refonte de site existant</option> -->
+                                    <option value="autre">Autre type de projet</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block dark:text-gray-300 mb-2 theme-transition">Décrivez votre projet *</label>
+                                <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 dark:text-white theme-transition" placeholder="Décrivez votre projet, vos objectifs, vos besoins spécifiques..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 rounded-lg transition-colors flex items-center justify-center">
+                                <i class="fas fa-paper-plane mr-2"></i> Envoyer ma demande
+                            </button>
+                            
+                            <div id="formMessage" class="hidden p-4 rounded-lg"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-r from-primary-500 to-primary-400 rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">ZC</span>
+                        </div>
+                        <span class="text-2xl font-bold">ZOC<span class="gradient-text">moi</span></span>
+                    </div>
+                    <p class="text-gray-400">Création de sites web professionnels</p>
+                </div>
+                
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="https://wa.me/237682303137" target="_blank" class="w-12 h-12 bg-green-600 hover:bg-green-700 rounded-full flex items-center justify-center transition-colors">
+                        <i class="fab fa-whatsapp text-white text-xl"></i>
+                    </a>
+                    <a href="tel:+237697246359" class="w-12 h-12 bg-primary-600 hover:bg-primary-700 rounded-full flex items-center justify-center transition-colors">
+                        <i class="fas fa-phone text-white text-xl"></i>
+                    </a>
+                    <a href="mailto:zoccheri0000@gmail.com" class="w-12 h-12 bg-blue-600 hover:bg-blue-700 rounded-full flex items-center justify-center transition-colors">
+                        <i class="fas fa-envelope text-white text-xl"></i>
+                    </a>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-gray-400">&copy; 2026 Zita Cheridane. Tous droits réservés.</p>
+                    <p class="text-gray-500 text-sm mt-2">Votre solution web, ma priorité</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript intégré -->
+    <script src="app.js"></script>
+   
+</body>
+</html>
